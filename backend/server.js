@@ -5,7 +5,8 @@ const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
-
+const gateRoutes = require("./routes/gateRoutes");
+const logRoutes = require("./routes/logRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -14,7 +15,8 @@ app.use(cors());
 app.use(express.json());
 // User CRUD routes
 app.use("/api/users", userRoutes);
-
+app.use("/api/gates", gateRoutes);
+app.use("/api/logs", logRoutes);
 // Main test route
 app.get("/", (req, res) => {
     res.json({
