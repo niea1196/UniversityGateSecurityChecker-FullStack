@@ -1,0 +1,186 @@
+
+/* BARCODE SCANNER */
+
+.scanner-card {
+  padding: 28px;
+}
+
+.scanner-card h2 {
+  color: #172b4d;
+  margin-bottom: 10px;
+}
+
+.scanner-description {
+  color: #68758a;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.scanner-video-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 320px;
+  margin: 0 auto 24px;
+  background: #101b2e;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanner-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scanner-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  pointer-events: none;
+}
+
+.scanner-placeholder span {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.scanner-placeholder p {
+  color: #d5dbea;
+  font-size: 14px;
+}
+
+.camera-selection {
+  max-width: 650px;
+  margin: 0 auto 20px;
+}
+
+.camera-selection label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.camera-selection select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+}
+
+.scanner-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.scanner-buttons button,
+.manual-entry button {
+  min-width: 150px;
+}
+
+.manual-entry {
+  max-width: 650px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid #e5e9f0;
+}
+
+.manual-entry h3 {
+  color: #172b4d;
+  margin-bottom: 14px;
+}
+
+.manual-entry input {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.manual-entry input:focus {
+  border-color: #c99a2e;
+  box-shadow: 0 0 0 3px rgba(201, 154, 46, 0.12);
+}
+
+.scanner-message {
+  max-width: 650px;
+  margin: 20px auto 0;
+  padding: 14px;
+  background: #f3f5f9;
+  border-radius: 8px;
+  color: #172b4d;
+  text-align: center;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .scanner-card {
+    padding: 18px;
+  }
+
+  .scanner-video-container {
+    height: 240px;
+  }
+
+  .scanner-buttons {
+    flex-direction: column;
+  }
+
+  .scanner-buttons button {
+    width: 100%;
+  }
+}
+
+/* VERIFICATION RESULTS */
+
+.verification-result {
+  max-width: 650px;
+  margin: 20px auto 0;
+  padding: 22px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.verification-result h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.verification-result p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.verification-result.verified {
+  background: #e8f7ee;
+  border: 1px solid #9bd8b0;
+  color: #176b37;
+}
+
+.verification-result.denied {
+  background: #fdecec;
+  border: 1px solid #e8aaaa;
+  color: #a32121;
+}
+
+.student-details {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid currentColor;
+}

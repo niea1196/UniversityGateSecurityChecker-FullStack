@@ -7,6 +7,8 @@ const pool = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
 const gateRoutes = require("./routes/gateRoutes");
 const logRoutes = require("./routes/logRoutes");
+const recordRoutes = require("./routes/recordRoutes");
+const scannerRoutes = require("./routes/scannerRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -17,6 +19,8 @@ app.use(express.json());
 app.use("/api/users", userRoutes);
 app.use("/api/gates", gateRoutes);
 app.use("/api/logs", logRoutes);
+app.use("/api/records", recordRoutes);
+app.use("/api/scanner", scannerRoutes);
 // Main test route
 app.get("/", (req, res) => {
     res.json({

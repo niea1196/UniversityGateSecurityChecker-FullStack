@@ -2,6 +2,8 @@ import { useState } from 'react'
 import UserManagement from './pages/UserManagement'
 import GateCheckpoints from './pages/GateCheckpoints'
 import EntryLogs from './pages/EntryLogs'
+import SecurityRecords from './pages/SecurityRecords'
+import BarcodeScanner from './pages/BarcodeScanner'
 import './App.css'
 
 function App() {
@@ -211,10 +213,20 @@ function App() {
   <EntryLogs />
 )}
 
+{activePage === 'Barcode Scanner' && (
+  <BarcodeScanner />
+)}
+
+{activePage === 'Records' && (
+  <SecurityRecords />
+)}
+
 {activePage !== 'Dashboard' &&
  activePage !== 'User Management' &&
  activePage !== 'Gate Checkpoints' &&
- activePage !== 'Entry Logs' && (
+ activePage !== 'Entry Logs' &&
+ activePage !== 'Records' &&
+ activePage !== 'Barcode Scanner' && (
   <section className="page-content">
     <div className="placeholder-page">
       <div className="placeholder-icon">
