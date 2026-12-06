@@ -6,7 +6,8 @@ exports.getGates = async (req, res) => {
     try {
         const result = await pool.query(
             `SELECT * FROM gate_checkpoints
-             ORDER BY gate_id DESC`
+ WHERE gate_status = 'Active'
+ ORDER BY gate_id DESC`
         );
 
         res.json(result.rows);

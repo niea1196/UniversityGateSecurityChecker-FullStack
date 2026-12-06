@@ -1,9 +1,20 @@
+
 const pool = require("../config/db");
+
+// Save every barcode scan to entry_logs
+const saveEntryLog = async (userId, barcode, status, gateId) => {
+    await pool.query(
+        `INSERT INTO entry_logs
+         (user_id, gate_id, scanned_barcode, verification_status)
+         VALUES ($1, $2, $3, $4)`,
+        [userId, gateId, barcode, status]
+    );
+};
 
 // POST: Verify a student barcode
 exports.verifyBarcode = async (req, res) => {
     try {
-        const { barcode } = req.body;
+        const { barcode, gate_id } = req.body;
 
         if (!barcode || !/^\d{9}$/.test(barcode)) {
             return res.status(400).json({
@@ -21,6 +32,8 @@ exports.verifyBarcode = async (req, res) => {
         );
 
         if (result.rows.length === 0) {
+           await saveEntryLog(null, barcode, "Denied", gate_id);
+
             return res.json({
                 success: false,
                 status: "Denied",
@@ -31,6 +44,8 @@ exports.verifyBarcode = async (req, res) => {
         const student = result.rows[0];
 
         if (student.user_status !== "Active") {
+            await saveEntryLog(student.user_id, barcode, "Denied", gate_id);
+
             return res.json({
                 success: false,
                 status: "Denied",
@@ -38,7 +53,9 @@ exports.verifyBarcode = async (req, res) => {
                 student
             });
         }
-
+        
+        await saveEntryLog(student.user_id, barcode, "Verified", gate_id);
+        
         return res.json({
             success: true,
             status: "Verified",
@@ -51,7 +68,7 @@ exports.verifyBarcode = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: "Failed to verify student barcode."
+            message: "Failed to verify student barcode or save entry log."
         });
     }
 };

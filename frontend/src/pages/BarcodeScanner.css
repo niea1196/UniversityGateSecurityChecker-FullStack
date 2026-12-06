@@ -184,3 +184,100 @@
   padding-top: 15px;
   border-top: 1px solid currentColor;
 }
+
+
+/* BARCODE SCANNING GUIDE */
+
+.barcode-guide {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.barcode-frame {
+  position: relative;
+  width: 85%;
+  height: 110px;
+  border-radius: 8px;
+}
+
+.barcode-frame .corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #35d399;
+  border-style: solid;
+}
+
+.corner.top-left {
+  top: 0;
+  left: 0;
+  border-width: 4px 0 0 4px;
+  border-top-left-radius: 8px;
+}
+
+.corner.top-right {
+  top: 0;
+  right: 0;
+  border-width: 4px 4px 0 0;
+  border-top-right-radius: 8px;
+}
+
+.corner.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 4px 4px;
+  border-bottom-left-radius: 8px;
+}
+
+.corner.bottom-right {
+  bottom: 0;
+  right: 0;
+  border-width: 0 4px 4px 0;
+  border-bottom-right-radius: 8px;
+}
+
+.barcode-guide p {
+  margin-top: 18px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(16, 27, 46, 0.8);
+  color: white;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* CAMERA ZOOM CONTROL */
+
+.camera-zoom {
+  max-width: 650px;
+  margin: 0 auto 20px;
+  padding: 14px 16px;
+  background: #f3f5f9;
+  border-radius: 10px;
+}
+
+.camera-zoom label {
+  display: block;
+  margin-bottom: 10px;
+  color: #172b4d;
+  font-weight: 600;
+}
+
+.camera-zoom input {
+  width: 100%;
+  accent-color: #c99a2e;
+  cursor: pointer;
+}
+
+.zoom-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #68758a;
+  font-size: 12px;
+}

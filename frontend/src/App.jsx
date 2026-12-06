@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { useState, useEffect } from 'react'
 import UserManagement from './pages/UserManagement'
 import GateCheckpoints from './pages/GateCheckpoints'
 import EntryLogs from './pages/EntryLogs'
@@ -6,8 +7,21 @@ import SecurityRecords from './pages/SecurityRecords'
 import BarcodeScanner from './pages/BarcodeScanner'
 import './App.css'
 
+const API_BASE_URL = 'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api'
+
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [hasEntered, setHasEntered] = useState(false)
+
+  const [statistics, setStatistics] = useState({
+    users: 0,
+    verified: 0,
+    gates: 0,
+    rejected: 0
+  })
+
+  const [recentLogs, setRecentLogs] = useState([])
 
   const menuItems = [
     { name: 'Dashboard', icon: '▦' },
@@ -18,21 +32,95 @@ function App() {
     { name: 'Records', icon: '▧' },
   ]
 
+  // FETCH DASHBOARD DATA
+  useEffect(() => {
+    if (!hasEntered || activePage !== 'Dashboard') return
+
+    const fetchDashboardData = async () => {
+      try {
+        const [usersResponse, gatesResponse, logsResponse] =
+          await Promise.all([
+            fetch(`${API_BASE_URL}/users`),
+            fetch(`${API_BASE_URL}/gates`),
+            fetch(`${API_BASE_URL}/logs`)
+          ])
+
+        if (
+          !usersResponse.ok ||
+          !gatesResponse.ok ||
+          !logsResponse.ok
+        ) {
+          throw new Error('Failed to retrieve dashboard data.')
+        }
+
+        const users = await usersResponse.json()
+        const gates = await gatesResponse.json()
+        const logs = await logsResponse.json()
+
+        setStatistics({
+          users: users.length,
+          verified: logs.filter(
+            (log) => log.verification_status?.toLowerCase() === 'verified'
+          ).length,
+          gates: gates.length,
+          rejected: logs.filter(
+            (log) => log.verification_status?.toLowerCase() === 'denied'
+          ).length
+        })
+
+        setRecentLogs(logs.slice(0, 5))
+
+      } catch (error) {
+        console.error('Dashboard data error:', error.message)
+      }
+    }
+
+    fetchDashboardData()
+  }, [activePage, hasEntered])
+
+  // WELCOME PAGE
+  if (!hasEntered) {
+    return (
+      <div className="welcome-screen">
+        <div className="welcome-card">
+
+          <img
+            src="/images/PSU-logo-vector.png"
+            alt="Partido State University Logo"
+            className="welcome-logo"
+          />
+
+          <h1>Partido State University</h1>
+
+          <p>University Gate Security Checker System</p>
+
+          <button
+            className="enter-button"
+            onClick={() => setHasEntered(true)}
+          >
+            ENTER
+          </button>
+
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="app-container">
 
       {/* SIDEBAR */}
-      <aside className="sidebar">
+      <aside className={`sidebar ${menuOpen ? 'mobile-open' : ''}`}>
         <div className="brand">
-  <div className="brand-icon">
-    <img src="/images/PSU-logo-vector.png" alt="PSU Logo" />
-  </div>
+          <div className="brand-icon">
+            <img src="/images/PSU-logo-vector.png" alt="PSU Logo" />
+          </div>
 
-  <div>
-    <h2>Partido State University</h2>
-    <p>Goa, Camarines Sur</p>
-  </div>
-</div>
+          <div>
+            <h2>Partido State University</h2>
+            <p>Goa, Camarines Sur</p>
+          </div>
+        </div>
 
         <div className="sidebar-label">MAIN MENU</div>
 
@@ -43,7 +131,10 @@ function App() {
               className={`nav-item ${
                 activePage === item.name ? 'active' : ''
               }`}
-              onClick={() => setActivePage(item.name)}
+              onClick={() => {
+                setActivePage(item.name)
+                setMenuOpen(false)
+              }}
             >
               <span className="nav-icon">{item.icon}</span>
               {item.name}
@@ -60,12 +151,32 @@ function App() {
         </div>
       </aside>
 
+      {/* SIDEBAR OVERLAY */}
+      {menuOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setMenuOpen(false)}
+        ></div>
+      )}
+
       {/* MAIN CONTENT */}
       <main className="main-content">
 
         <header className="topbar">
+
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            ☰
+          </button>
+
           <div>
-            <p className="breadcrumb">University Gate Security / {activePage}</p>
+            <p className="breadcrumb">
+              University Gate Security / {activePage}
+            </p>
             <h1>{activePage}</h1>
           </div>
 
@@ -78,6 +189,7 @@ function App() {
           </div>
         </header>
 
+        {/* DASHBOARD */}
         {activePage === 'Dashboard' && (
           <section className="page-content">
 
@@ -97,28 +209,28 @@ function App() {
               <div className="stat-card">
                 <div className="stat-icon blue">♙</div>
                 <p>Registered Users</p>
-                <h2>0</h2>
+                <h2>{statistics.users}</h2>
                 <span>Total registered users</span>
               </div>
 
               <div className="stat-card">
                 <div className="stat-icon green">✓</div>
                 <p>Verified Entries</p>
-                <h2>0</h2>
+                <h2>{statistics.verified}</h2>
                 <span>Successfully verified</span>
               </div>
 
               <div className="stat-card">
                 <div className="stat-icon gold">⌂</div>
                 <p>Active Gates</p>
-                <h2>0</h2>
+                <h2>{statistics.gates}</h2>
                 <span>Operational checkpoints</span>
               </div>
 
               <div className="stat-card">
                 <div className="stat-icon red">!</div>
                 <p>Rejected Scans</p>
-                <h2>0</h2>
+                <h2>{statistics.rejected}</h2>
                 <span>Unverified barcode attempts</span>
               </div>
 
@@ -188,12 +300,33 @@ function App() {
                     <th>STATUS</th>
                   </tr>
                 </thead>
+
                 <tbody>
-                  <tr>
-                    <td colSpan="5" className="empty-state">
-                      No entry activity available yet.
-                    </td>
-                  </tr>
+                  {recentLogs.length > 0 ? (
+                    recentLogs.map((log) => (
+                      <tr key={log.log_id}>
+                        <td>{log.user_name || 'Unknown User'}</td>
+                        <td>{log.scanned_barcode}</td>
+                        <td>{log.gate_name || 'Unknown Gate'}</td>
+                        <td>
+                          {log.entry_date} {log.entry_time}
+                        </td>
+                        <td>
+                          <span
+                            className={`status-badge ${log.verification_status?.toLowerCase()}`}
+                          >
+                            {log.verification_status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="5" className="empty-state">
+                        No entry activity available yet.
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
@@ -201,58 +334,53 @@ function App() {
           </section>
         )}
 
-      {activePage === 'User Management' && (
-  <UserManagement />
-)}
+        {/* USER MANAGEMENT */}
+        {activePage === 'User Management' && (
+          <UserManagement />
+        )}
 
-{activePage === 'Gate Checkpoints' && (
-  <GateCheckpoints />
-)}
+        {/* GATE CHECKPOINTS */}
+        {activePage === 'Gate Checkpoints' && (
+          <GateCheckpoints />
+        )}
 
-{activePage === 'Entry Logs' && (
-  <EntryLogs />
-)}
+        {/* ENTRY LOGS */}
+        {activePage === 'Entry Logs' && (
+          <EntryLogs />
+        )}
 
-{activePage === 'Barcode Scanner' && (
-  <BarcodeScanner />
-)}
+        {/* BARCODE SCANNER */}
+        {activePage === 'Barcode Scanner' && (
+          <BarcodeScanner />
+        )}
 
-{activePage === 'Records' && (
-  <SecurityRecords />
-)}
+        {/* SECURITY RECORDS */}
+        {activePage === 'Records' && (
+          <SecurityRecords />
+        )}
 
-{activePage !== 'Dashboard' &&
- activePage !== 'User Management' &&
- activePage !== 'Gate Checkpoints' &&
- activePage !== 'Entry Logs' &&
- activePage !== 'Records' &&
- activePage !== 'Barcode Scanner' && (
-  <section className="page-content">
-    <div className="placeholder-page">
-      <div className="placeholder-icon">
-        {menuItems.find((item) => item.name === activePage)?.icon}
-      </div>
+        {/* PLACEHOLDER PAGES */}
+        {activePage !== 'Dashboard' &&
+          activePage !== 'User Management' &&
+          activePage !== 'Gate Checkpoints' &&
+          activePage !== 'Entry Logs' &&
+          activePage !== 'Records' &&
+          activePage !== 'Barcode Scanner' && (
+            <section className="page-content">
+              <div className="placeholder-page">
+                <div className="placeholder-icon">
+                  {menuItems.find((item) => item.name === activePage)?.icon}
+                </div>
 
-      <h2>{activePage}</h2>
+                <h2>{activePage}</h2>
 
-      <p>
-        This section is ready for development.
-        We'll connect its features to your database step by step.
-      </p>
-
-      {activePage === 'Barcode Scanner' && (
-        <div className="scanner-notice">
-          <strong>Barcode Camera Scanner</strong>
-          <p>
-            Camera scanning and barcode verification will be
-            implemented in this section.
-          </p>
-        </div>
-      )}
-    </div>
-  </section>
-)}
-               
+                <p>
+                  This section is ready for development.
+                  We'll connect its features to your database step by step.
+                </p>
+              </div>
+            </section>
+          )}
 
       </main>
     </div>

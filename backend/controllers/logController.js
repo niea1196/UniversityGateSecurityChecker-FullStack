@@ -9,6 +9,7 @@ exports.getLogs = async (req, res) => {
                 el.log_id,
                 el.scanned_barcode,
                 u.user_name,
+                u.user_course,
                 gc.gate_name,
                 el.entry_date,
                 el.entry_time,

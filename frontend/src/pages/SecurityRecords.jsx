@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 
-const API_URL = 'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api/records'
+const API_URL = 'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api/logs'
 
 function SecurityRecords() {
   const [records, setRecords] = useState([])
@@ -62,39 +62,41 @@ function SecurityRecords() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>RECORD ID</th>
-                  <th>BARCODE</th>
-                  <th>STUDENT NAME</th>
-                  <th>COURSE</th>
-                  <th>ENTRY DATE</th>
-                  <th>ENTRY TIME</th>
-                  <th>STATUS</th>
-                </tr>
+                <th>LOG ID</th>
+                <th>BARCODE</th>
+                <th>STUDENT NAME</th>
+                <th>COURSE</th>
+                <th>GATE</th>
+                <th>ENTRY DATE</th>
+                <th>ENTRY TIME</th>
+                <th>STATUS</th>
+            </tr>
               </thead>
 
               <tbody>
                 {records.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="empty-state">
-                      No security records available yet.
-                    </td>
+                    <td colSpan="8" className="empty-state">
+  No security records available yet.
+</td>
                   </tr>
                 ) : (
                   records.map((record) => (
-                    <tr key={record.record_id}>
-                      <td>{record.record_id}</td>
-                      <td>{record.barcode}</td>
-                      <td>{record.user_name}</td>
-                      <td>{record.user_course}</td>
-                      <td>{record.entry_date}</td>
-                      <td>{record.entry_time}</td>
-                      <td>
-                        <span className={`status-badge ${record.record_status?.toLowerCase()}`}>
-                          {record.record_status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))
+  <tr key={record.log_id}>
+    <td>{record.log_id}</td>
+    <td>{record.scanned_barcode}</td>
+    <td>{record.user_name || 'Unknown User'}</td>
+    <td>{record.user_course || '—'}</td>
+    <td>{record.gate_name || 'Unknown Gate'}</td>
+    <td>{record.entry_date}</td>
+    <td>{record.entry_time}</td>
+    <td>
+      <span className={`status-badge ${record.verification_status?.toLowerCase()}`}>
+        {record.verification_status}
+      </span>
+    </td>
+  </tr>
+))
                 )}
               </tbody>
             </table>
