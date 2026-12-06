@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 
-const API_URL = 'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api/logs'
+const API_URL = 'https://parsu-gate-security-api.onrender.com/api/logs'
 
 function SecurityRecords() {
   const [records, setRecords] = useState([])

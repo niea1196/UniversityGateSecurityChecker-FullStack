@@ -7,7 +7,7 @@ import SecurityRecords from './pages/SecurityRecords'
 import BarcodeScanner from './pages/BarcodeScanner'
 import './App.css'
 
-const API_BASE_URL = 'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api'
+const API_BASE_URL = 'https://parsu-gate-security-api.onrender.com/api'
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')

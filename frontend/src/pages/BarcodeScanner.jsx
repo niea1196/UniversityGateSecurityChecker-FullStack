@@ -32,7 +32,7 @@ useEffect(() => {
   const fetchGates = async () => {
     try {
       const response = await fetch(
-        'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api/gates'
+        'https://parsu-gate-security-api.onrender.com/api/gates'
       )
 
       if (!response.ok) {
@@ -89,7 +89,7 @@ useEffect(() => {
       setScanResult(null)
 
       const response = await fetch(
-        'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api/scanner/verify',
+        'https://parsu-gate-security-api.onrender.com/api/scanner/verify',
         {
           method: 'POST',
           headers: {

@@ -18,7 +18,7 @@ function UserManagement() {
     user_status: 'Active',
   })
 
-  const API_URL = 'https://ideal-dollop-vpqg54g7vphxppv-5000.app.github.dev/api/users'
+  const API_URL = 'https://parsu-gate-security-api.onrender.com/api/users'
 
   async function fetchUsers() {
     try {
