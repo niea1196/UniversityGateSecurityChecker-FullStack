@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from 'react'
+import API_BASE_URL from '../config'
 
 function UserManagement() {
   const [users, setUsers] = useState([])
@@ -18,7 +18,7 @@ function UserManagement() {
     user_status: 'Active',
   })
 
-  const API_URL = 'https://parsu-gate-security-api.onrender.com/api/users'
+const API_URL = `${API_BASE_URL}/users`
 
   async function fetchUsers() {
     try {

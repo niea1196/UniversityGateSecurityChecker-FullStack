@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from 'react'
+import API_BASE_URL from '../config'
 
-const API_URL = 'https://parsu-gate-security-api.onrender.com/api/logs'
+const API_URL = `${API_BASE_URL}/logs`
 
 function EntryLogs() {
   const [logs, setLogs] = useState([])

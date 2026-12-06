@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from 'react'
+import API_BASE_URL from '../config'
 
-const API_URL = 'https://parsu-gate-security-api.onrender.com/api/gates'
+const API_URL = `${API_BASE_URL}/gates`
 
 function GateCheckpoints() {
   const [gates, setGates] = useState([])

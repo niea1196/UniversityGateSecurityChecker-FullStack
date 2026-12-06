@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { BrowserMultiFormatReader } from '@zxing/browser'
+import API_BASE_URL from '../config'
 import './BarcodeScanner.css'
 
 function BarcodeScanner() {
@@ -28,32 +29,29 @@ function BarcodeScanner() {
   }, [])
 
   // Fetch active gate checkpoints
-useEffect(() => {
-  const fetchGates = async () => {
-    try {
-      const response = await fetch(
-        'https://parsu-gate-security-api.onrender.com/api/gates'
-      )
+  useEffect(() => {
+    const fetchGates = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/gates`)
 
-      if (!response.ok) {
-        throw new Error('Failed to load gate checkpoints.')
+        if (!response.ok) {
+          throw new Error('Failed to load gate checkpoints.')
+        }
+
+        const data = await response.json()
+        setGates(data)
+
+        if (data.length > 0) {
+          setSelectedGate(String(data[0].gate_id))
+        }
+      } catch (error) {
+        console.error('Error fetching gates:', error)
+        setMessage('Unable to load active gate checkpoints.')
       }
-
-      const data = await response.json()
-      setGates(data)
-
-      if (data.length > 0) {
-        setSelectedGate(String(data[0].gate_id))
-      }
-    } catch (error) {
-      console.error('Error fetching gates:', error)
-      setMessage('Unable to load active gate checkpoints.')
     }
-  }
 
-  fetchGates()
-}, [])
-
+    fetchGates()
+  }, [])
 
   // Handle camera zoom
   const handleZoomChange = async (value) => {
@@ -89,15 +87,15 @@ useEffect(() => {
       setScanResult(null)
 
       const response = await fetch(
-        'https://parsu-gate-security-api.onrender.com/api/scanner/verify',
+        `${API_BASE_URL}/scanner/verify`,
         {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-          barcode: value,
-          gate_id: selectedGate
+            barcode: value,
+            gate_id: selectedGate
           })
         }
       )
@@ -166,33 +164,33 @@ useEffect(() => {
         }
       )
 
-     controlsRef.current = controls
-setCameraActive(true)
+      controlsRef.current = controls
+      setCameraActive(true)
 
-// Detect available camera zoom
-const videoTrack = videoRef.current?.srcObject?.getVideoTracks()[0]
+      // Detect available camera zoom
+      const videoTrack = videoRef.current?.srcObject?.getVideoTracks()[0]
 
-if (videoTrack && videoTrack.getCapabilities) {
-  const capabilities = videoTrack.getCapabilities()
+      if (videoTrack && videoTrack.getCapabilities) {
+        const capabilities = videoTrack.getCapabilities()
 
-  if (capabilities.zoom) {
-    setZoomRange({
-      min: capabilities.zoom.min,
-      max: capabilities.zoom.max,
-      step: capabilities.zoom.step || 0.1
-    })
+        if (capabilities.zoom) {
+          setZoomRange({
+            min: capabilities.zoom.min,
+            max: capabilities.zoom.max,
+            step: capabilities.zoom.step || 0.1
+          })
 
-    setZoomLevel(
-      Math.max(capabilities.zoom.min, Math.min(1, capabilities.zoom.max))
-    )
-  } else {
-    setZoomRange(null)
-  }
-}
+          setZoomLevel(
+            Math.max(capabilities.zoom.min, Math.min(1, capabilities.zoom.max))
+          )
+        } else {
+          setZoomRange(null)
+        }
+      }
 
-setMessage(
-  'Camera is ready. Position the barcode in front of the camera.'
-)
+      setMessage(
+        'Camera is ready. Position the barcode in front of the camera.'
+      )
 
     } catch (error) {
       console.error('Camera error:', error)
@@ -232,55 +230,55 @@ setMessage(
         <h2>Student Barcode Verification</h2>
 
         <div className="gate-selection">
-  <label htmlFor="gateSelect">Select Gate Checkpoint</label>
+          <label htmlFor="gateSelect">Select Gate Checkpoint</label>
 
-  <select
-    id="gateSelect"
-    value={selectedGate}
-    onChange={(event) => setSelectedGate(event.target.value)}
-  >
-    <option value="">Select an active gate</option>
+          <select
+            id="gateSelect"
+            value={selectedGate}
+            onChange={(event) => setSelectedGate(event.target.value)}
+          >
+            <option value="">Select an active gate</option>
 
-    {gates.map((gate) => (
-      <option key={gate.gate_id} value={gate.gate_id}>
-        {gate.campus} - {gate.gate_name}
-      </option>
-    ))}
-  </select>
-</div>
+            {gates.map((gate) => (
+              <option key={gate.gate_id} value={gate.gate_id}>
+                {gate.campus} - {gate.gate_name}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <p className="scanner-description">
           Position the student's ID barcode in front of the camera or enter
           the 9-digit student ID manually.
         </p>
 
-       <div className="scanner-video-container">
-  <video
-    ref={videoRef}
-    className="scanner-video"
-    autoPlay
-    muted
-    playsInline
-  />
+        <div className="scanner-video-container">
+          <video
+            ref={videoRef}
+            className="scanner-video"
+            autoPlay
+            muted
+            playsInline
+          />
 
-  <div className="barcode-guide">
-    <div className="barcode-frame">
-      <span className="corner top-left"></span>
-      <span className="corner top-right"></span>
-      <span className="corner bottom-left"></span>
-      <span className="corner bottom-right"></span>
-    </div>
+          <div className="barcode-guide">
+            <div className="barcode-frame">
+              <span className="corner top-left"></span>
+              <span className="corner top-right"></span>
+              <span className="corner bottom-left"></span>
+              <span className="corner bottom-right"></span>
+            </div>
 
-    <p>Align barcode inside the frame</p>
-  </div>
+            <p>Align barcode inside the frame</p>
+          </div>
 
-  {!cameraActive && (
-    <div className="scanner-placeholder">
-      <span>▦</span>
-      <p>Camera preview will appear here</p>
-    </div>
-  )}
-</div>
+          {!cameraActive && (
+            <div className="scanner-placeholder">
+              <span>▦</span>
+              <p>Camera preview will appear here</p>
+            </div>
+          )}
+        </div>
 
         {cameras.length > 1 && (
           <div className="camera-selection">
@@ -306,7 +304,7 @@ setMessage(
           </div>
         )}
 
-                {cameraActive && zoomRange && (
+        {cameraActive && zoomRange && (
           <div className="camera-zoom">
             <label htmlFor="cameraZoom">
               Camera Zoom: {zoomLevel.toFixed(1)}×

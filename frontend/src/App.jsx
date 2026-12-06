@@ -5,9 +5,8 @@ import GateCheckpoints from './pages/GateCheckpoints'
 import EntryLogs from './pages/EntryLogs'
 import SecurityRecords from './pages/SecurityRecords'
 import BarcodeScanner from './pages/BarcodeScanner'
+import API_BASE_URL from './config'
 import './App.css'
-
-const API_BASE_URL = 'https://parsu-gate-security-api.onrender.com/api'
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
