@@ -1,7 +1,6 @@
 
 const pool = require("../config/db");
 
-// GET: View all users and search users
 exports.getUsers = async (req, res) => {
     try {
         const search = req.query.search || "";
@@ -22,7 +21,7 @@ exports.getUsers = async (req, res) => {
     }
 };
 
-// POST: Add a new user
+
 exports.createUser = async (req, res) => {
     try {
         const {
@@ -66,7 +65,6 @@ exports.createUser = async (req, res) => {
     }
 };
 
-// PUT: Update a user
 exports.updateUser = async (req, res) => {
     try {
         const { id } = req.params;
@@ -120,7 +118,6 @@ exports.updateUser = async (req, res) => {
     }
 };
 
-// DELETE: Delete a user
 exports.deleteUser = async (req, res) => {
     try {
         const { id } = req.params;
