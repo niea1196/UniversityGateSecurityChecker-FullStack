@@ -1,7 +1,6 @@
 
 const pool = require("../config/db");
 
-// GET: View all gate checkpoints
 exports.getGates = async (req, res) => {
     try {
         const result = await pool.query(
@@ -19,7 +18,6 @@ exports.getGates = async (req, res) => {
     }
 };
 
-// POST: Add a new gate checkpoint
 exports.createGate = async (req, res) => {
     try {
         const { campus, gate_name, gate_status } = req.body;
@@ -47,7 +45,6 @@ exports.createGate = async (req, res) => {
     }
 };
 
-// PUT: Update a gate checkpoint
 exports.updateGate = async (req, res) => {
     try {
         const { id } = req.params;
@@ -84,7 +81,6 @@ exports.updateGate = async (req, res) => {
     }
 };
 
-// DELETE: Delete a gate checkpoint
 exports.deleteGate = async (req, res) => {
     try {
         const { id } = req.params;
