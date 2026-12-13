@@ -1,7 +1,6 @@
 
 const pool = require("../config/db");
 
-// Save every barcode scan to entry_logs
 const saveEntryLog = async (userId, barcode, status, gateId) => {
     await pool.query(
         `INSERT INTO entry_logs
@@ -11,7 +10,6 @@ const saveEntryLog = async (userId, barcode, status, gateId) => {
     );
 };
 
-// POST: Verify a student barcode
 exports.verifyBarcode = async (req, res) => {
     try {
         const { barcode, gate_id } = req.body;
