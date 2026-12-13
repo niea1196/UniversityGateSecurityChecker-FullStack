@@ -1,7 +1,6 @@
 
 const pool = require("../config/db");
 
-// GET: Retrieve all entry logs with student and gate information
 exports.getLogs = async (req, res) => {
     try {
         const result = await pool.query(
