@@ -1,7 +1,6 @@
 
 const pool = require("../config/db");
 
-// GET: Retrieve all security records with student information
 exports.getRecords = async (req, res) => {
     try {
         const result = await pool.query(
