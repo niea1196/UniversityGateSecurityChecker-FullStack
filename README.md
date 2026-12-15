@@ -1,14 +1,14 @@
-University Gate Security Checker System
+## University Gate Security Checker System
 
-A full-stack web application designed to help university security personnel manage student information and monitor university gate entries through barcode scanning. The system allows administrators to manage registered students, manage gate checkpoints, view entry logs, and verify student barcodes.
+University Gate Security Checker System is a full-stack web application designed to help university security personnel manage student information and monitor university gate entries through a barcode scanning. The system allows administrators to manage registered students, manage gate checkpoints, view entry logs, and verify student barcodes.
 
-Live links
+## Live links
 
-- Frontend: [Insert your hosted frontend URL]
+- Frontend: https://university-gate-security-checker-fu.vercel.app/
 - Backend API: https://parsu-gate-security-api.onrender.com
-- Repository: [Insert your GitHub repository link]
+- Repository: https://github.com/niea1196/UniversityGateSecurityChecker-FullStack.git
 
-Tech stack
+## Tech stack
 
 - Frontend: React 19, Vite, JavaScript
 - Backend: Node.js, Express.js
@@ -17,7 +17,7 @@ Tech stack
 - Database Connection: PostgreSQL ("pg" library)
 - Version Control: GitHub
 
-Main table and features
+## Main table and features
 
 The major CRUD table is "users".
 
@@ -41,14 +41,14 @@ The "users" table contains the following fields:
 - "contact_number"
 - "user_status"
 
-Supporting features
+## Supporting features
 
 - Barcode Scanner: Uses the device camera to scan student barcodes and verify student information.
 - Gate Checkpoints: Allows administrators to add, view, update, and delete gate checkpoint information.
 - Entry Logs: Displays recorded barcode scanning activities, including student information, gate checkpoint, date, time, and verification status.
 - Security Records: Displays student entry records and their corresponding status.
 
-API endpoints
+## API endpoints
 
 Method| Route| Purpose
 GET| "/api/users"| Retrieve and search students
@@ -63,7 +63,7 @@ GET| "/api/logs"| Retrieve entry logs
 GET| "/api/records"| Retrieve security records
 POST| "/api/scanner/verify"| Verify a student barcode
 
-Security
+## Security
 
 - Uses parameterized SQL queries with PostgreSQL placeholders ("$1", "$2", etc.) to help prevent SQL injection.
 - Validates required fields before adding or updating student information.
@@ -73,26 +73,26 @@ Security
 - Uses environment variables for database connection credentials.
 - Handles database errors and returns appropriate HTTP responses.
 
-Running locally
+## Running locally
 
 1. Clone the GitHub repository.
 2. Open the project folder.
 
-Backend setup:
+## Backend setup:
 
 1. Navigate to the "backend" folder.
 2. Install dependencies using "npm install".
 3. Create a ".env" file and configure your Supabase PostgreSQL connection string using "DATABASE_URL".
 4. Run "npm start" to start the backend server.
 
-Frontend setup:
+## Frontend setup:
 
 1. Navigate to the "frontend" folder.
-2. Install dependencies using "npm install".
+2. Installs dependencies using "npm install".
 3. Configure the API base URL in "frontend/src/config.js".
 4. Run "npm run dev" to start the frontend development server.
 
-Database
+## Database
 
 - Database Platform: Supabase
 - Database Type: PostgreSQL
@@ -100,17 +100,11 @@ Database
 - Database connection is handled by the backend using the "pg" library.
 - SQL queries are executed through the Express controllers.
 
-Deployment
-
-- Backend: Hosted on Render.
-- Frontend: [Insert your frontend hosting platform].
-- Database: Supabase PostgreSQL.
-- Source code and version control: GitHub.
+## Deployment
 
 The frontend communicates with the backend API, while the backend handles database operations and retrieves or updates information stored in Supabase.
 
-Author
-
-Name: Danaya C. Pollarco
-
+## Author
+Name: Pollarco, Danaya C.
+      Leonardo, Andrea Mae B.
 Section: BSIT 3A
