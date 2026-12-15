@@ -105,8 +105,8 @@ POST| "/api/scanner/verify"| Verify a student barcode
 The frontend communicates with the backend API, while the backend handles database operations and retrieves or updates information stored in Supabase.
 
 ## Author
-Name: Pollarco, Danaya C.  
 
-      Leonardo, Andrea Mae B.
-      
-Section: BSIT 3A
+**Name:** Pollarco, Danaya C.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leonardo, Andrea Mae B.
+
+**Section:** BSIT 3A
