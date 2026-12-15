@@ -106,7 +106,6 @@ The frontend communicates with the backend API, while the backend handles databa
 
 ## Author
 Name: Pollarco, Danaya C.
-
       Leonardo, Andrea Mae B.
       
 Section: BSIT 3A
