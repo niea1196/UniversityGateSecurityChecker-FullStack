@@ -50,18 +50,18 @@ The "users" table contains the following fields:
 
 ## API endpoints
 
-Method| Route| Purpose
-GET| "/api/users"| Retrieve and search students
-POST| "/api/users"| Add a student
-PUT| "/api/users/:id"| Update student information
-DELETE| "/api/users/:id"| Delete a student
-GET| "/api/gates"| Retrieve active gate checkpoints
-POST| "/api/gates"| Add a gate checkpoint
-PUT| "/api/gates/:id"| Update a gate checkpoint
-DELETE| "/api/gates/:id"| Delete a gate checkpoint
-GET| "/api/logs"| Retrieve entry logs
-GET| "/api/records"| Retrieve security records
-POST| "/api/scanner/verify"| Verify a student barcode
+Method| Route| Purpose  
+GET| "/api/users"| Retrieve and search students  
+POST| "/api/users"| Add a student  
+PUT| "/api/users/:id"| Update student information  
+DELETE| "/api/users/:id"| Delete a student  
+GET| "/api/gates"| Retrieve active gate checkpoints  
+POST| "/api/gates"| Add a gate checkpoint  
+PUT| "/api/gates/:id"| Update a gate checkpoint  
+DELETE| "/api/gates/:id"| Delete a gate checkpoint  
+GET| "/api/logs"| Retrieve entry logs  
+GET| "/api/records"| Retrieve security records  
+POST| "/api/scanner/verify"| Verify a student barcode  
 
 ## Security
 
